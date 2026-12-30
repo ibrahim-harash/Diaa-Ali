@@ -13,12 +13,12 @@
       --surface: #121212;
       --surface-2: #1a1a1a;
       --accent: #ff7a00;
-      --accent-glow: rgba(255, 122, 0, 0.28);
+      --accent-glow: rgba(255, 122, 0, 0.3);
       --accent-hover: #ff9429;
       --accent-contrast: #080808;
       --text: #ffffff;
       --muted: #a6a6a6;
-      --border: rgba(255, 122, 0, 0.22);
+      --border: rgba(255, 122, 0, 0.28);
       --border-soft: rgba(255, 255, 255, 0.1);
       --danger: #ff4d4f;
       --success: #22c55e;
@@ -67,12 +67,12 @@
       touch-action: pan-y;
     }
 
-    /* Splash Screen */
+    /* Splash Screen - 1.5s max */
     #splash {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at top, #1f1308 0%, #080808 65%);
+      background: radial-gradient(circle at top, #221305 0%, #080808 68%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -80,7 +80,7 @@
       gap: 14px;
       padding: 24px;
       text-align: center;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
     #splash.hide {
       opacity: 0;
@@ -88,48 +88,49 @@
       pointer-events: none;
     }
     .splash-logo-wrap {
-      width: 140px;
-      height: 140px;
+      width: 176px;
+      height: 176px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2.5px solid var(--accent);
-      box-shadow: 0 0 32px var(--accent-glow);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 38px var(--accent-glow);
       background: #000;
     }
     .splash-logo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      animation: pulseLogo 2.8s ease-in-out infinite;
+      transform: scale(1.24);
+      animation: pulseLogo 1.5s ease-in-out infinite;
     }
     @keyframes pulseLogo {
-      0%, 100% { transform: scale(1.02); }
-      50% { transform: scale(1.08); }
+      0%, 100% { transform: scale(1.22); }
+      50% { transform: scale(1.3); }
     }
     .splash-title {
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 900;
       color: var(--accent);
     }
     .splash-sub {
-      color: #d4d4d4;
+      color: #d8d8d8;
       font-size: 0.96rem;
       max-width: 360px;
     }
     .loader-bar {
-      width: 200px;
+      width: 210px;
       height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .loader-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #ff7a00, #ffb347);
       border-radius: 999px;
-      animation: fillBar 2.1s ease forwards;
+      animation: fillBar 1.45s linear forwards;
     }
     @keyframes fillBar {
       0% { width: 0%; }
@@ -141,11 +142,11 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(18, 18, 18, 0.92);
+      background: rgba(18, 18, 18, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    [data-theme="light"] header { background: rgba(255, 255, 255, 0.92); }
+    [data-theme="light"] header { background: rgba(255, 255, 255, 0.94); }
     .nav-container {
       max-width: 1200px;
       margin: 0 auto;
@@ -158,24 +159,30 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-logo-wrap {
-      width: 48px;
-      height: 48px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid var(--accent);
+      border: 2.5px solid var(--accent);
       background: #000;
       flex-shrink: 0;
+      box-shadow: 0 0 14px var(--accent-glow);
     }
-    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-name { font-size: 1.2rem; font-weight: 900; color: var(--accent); line-height: 1.1; display: block; }
-    .brand-tag { font-size: 0.72rem; color: var(--muted); display: block; }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.24);
+    }
+    .brand-name { font-size: 1.25rem; font-weight: 900; color: var(--accent); line-height: 1.1; display: block; }
+    .brand-tag { font-size: 0.74rem; color: var(--muted); display: block; }
     .nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
     .main-menu { background: var(--surface-2); border-top: 1px solid var(--border-soft); }
     .main-menu-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 8px 12px;
+      padding: 8px 10px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
@@ -185,7 +192,7 @@
       border: 1px solid var(--border-soft);
       background: var(--surface);
       color: var(--text);
-      padding: 8px 4px;
+      padding: 8px 6px;
       border-radius: 10px;
       font-size: 0.76rem;
       font-weight: 800;
@@ -194,6 +201,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
     .menu-tab.active {
@@ -216,6 +224,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
       transition: transform 0.15s ease, background 0.2s ease;
       text-decoration: none;
     }
@@ -239,8 +248,8 @@
     }
     .btn-whatsapp { background: #25d366; color: #081c0f; font-weight: 900; }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 16px 12px 90px; }
-    .view-section { display: none; animation: fadeIn 0.25s ease; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px 12px 104px; }
+    .view-section { display: none; animation: fadeIn 0.22s ease; }
     .view-section.active { display: block; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -249,28 +258,33 @@
 
     /* Hero */
     .hero-card {
-      background: linear-gradient(155deg, #1b1106 0%, var(--surface) 75%);
+      background: linear-gradient(155deg, #1f1205 0%, var(--surface) 75%);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px 18px;
+      border-radius: 20px;
+      padding: 28px 18px;
       text-align: center;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
     [data-theme="light"] .hero-card { background: linear-gradient(155deg, #fff3e6 0%, #ffffff 75%); }
     .hero-logo-wrap {
-      width: 124px;
-      height: 124px;
+      width: 166px;
+      height: 166px;
       border-radius: 50%;
       overflow: hidden;
-      margin: 0 auto 12px;
-      border: 2.5px solid var(--accent);
-      box-shadow: 0 0 24px var(--accent-glow);
+      margin: 0 auto 14px;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow);
       background: #000;
     }
-    .hero-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .hero-card h1 { font-size: 1.55rem; font-weight: 900; color: var(--accent); margin-bottom: 6px; }
-    .hero-card p { color: var(--muted); max-width: 600px; margin: 0 auto 16px; font-size: 0.92rem; }
+    .hero-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.24);
+    }
+    .hero-card h1 { font-size: 1.65rem; font-weight: 900; color: var(--accent); margin-bottom: 6px; }
+    .hero-card p { color: var(--muted); max-width: 600px; margin: 0 auto 16px; font-size: 0.94rem; }
 
     .info-grid {
       display: grid;
@@ -440,48 +454,82 @@
     .like-btn.liked { border-color: #ff4d4f; color: #ff4d4f; background: rgba(255, 77, 79, 0.12); }
     .add-cart-btn { flex: 1; padding: 7px 6px; font-size: 0.76rem; }
 
-    /* Sham Cash */
+    /* Sham Cash Pro Card */
     .shamcash-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      max-width: 460px;
+      background: linear-gradient(165deg, #1b1208 0%, var(--surface) 65%);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 18px;
+      max-width: 440px;
       margin: 0 auto;
       text-align: center;
       box-shadow: var(--shadow);
     }
-    .shamcash-qr-wrap {
-      background: #fff;
-      padding: 12px;
-      border-radius: 16px;
-      display: inline-block;
-      margin: 12px 0;
-      border: 2px solid var(--accent);
+    .shamcash-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 122, 0, 0.14);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 8px;
     }
-    .shamcash-qr-wrap img { width: 240px; max-width: 100%; height: auto; display: block; border-radius: 8px; }
+    .shamcash-qr-frame {
+      position: relative;
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px auto;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      max-width: 300px;
+      width: 100%;
+    }
+    .shamcash-qr-frame img {
+      width: 100%;
+      max-width: 264px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .shamcash-holder {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 4px;
+    }
     .shamcash-code-box {
       background: var(--surface-2);
       border: 1px dashed var(--accent);
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 12px;
+      padding: 10px 12px;
       font-size: 0.78rem;
       direction: ltr;
       word-break: break-all;
-      margin: 10px 0;
+      margin: 10px 0 14px;
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.3px;
     }
     .download-note {
       display: none;
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.4);
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
       color: var(--success);
       font-size: 0.84rem;
       font-weight: 700;
+      line-height: 1.6;
     }
     .download-note.show { display: block; animation: fadeIn 0.25s ease; }
 
@@ -540,22 +588,23 @@
     /* Floating Cart */
     .fab-cart {
       position: fixed;
-      bottom: 18px;
-      inset-inline-start: 16px;
+      bottom: 16px;
+      inset-inline-start: 14px;
       z-index: 200;
       background: var(--accent);
       color: var(--accent-contrast);
-      border: none;
+      border: 2px solid #080808;
       border-radius: 999px;
-      padding: 12px 18px;
+      padding: 10px 16px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 900;
       box-shadow: 0 8px 24px var(--accent-glow);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      white-space: nowrap;
     }
     .cart-count-badge {
       background: #080808;
@@ -683,7 +732,7 @@
 
   <div class="toast-wrap" id="toastWrap"></div>
 
-  <!-- Splash Screen -->
+  <!-- Splash Screen (1.5s) -->
   <div id="splash">
     <div class="splash-logo-wrap">
       <img src="diaa.jpg" alt="شعار متجر ضياء" onerror="this.style.display='none'">
@@ -773,23 +822,24 @@
     <!-- 3. Sham Cash View -->
     <section id="shamCashView" class="view-section">
       <div class="shamcash-card">
-        <h2 style="color:var(--accent); font-weight:900; margin-bottom:4px;">💳 الدفع عبر شام كاش</h2>
-        <p style="font-size:0.86rem; color:var(--muted);">امسح الرمز التالي لإتمام الدفع بسهولة وأمان[span_0](start_span)[span_0](end_span)</p>
+        <div class="shamcash-badge">⚡ بوابة دفع رسمية معتمدة</div>
+        <h2 style="color:var(--accent); font-weight:900; margin-bottom:4px;">الدفع عبر شام كاش</h2>
+        <p style="font-size:0.86rem; color:var(--muted);">امسح رمز QR أو نزّل الصورة للدفع المباشر</p>
 
-        <div class="shamcash-qr-wrap">
-          <img src="110946.jpg" alt="QR شام كاش - محمد ضياء احمد علي بك" id="shamCashImg">[span_1](start_span)[span_1](end_span)
+        <div class="shamcash-qr-frame">
+          <img src="110946.jpg" alt="QR شام كاش - محمد ضياء احمد علي بك" id="shamCashImg">
         </div>
 
-        <div style="font-size:0.96rem; font-weight:900; margin-bottom:2px;">محمد ضياء احمد علي بك[span_2](start_span)[span_2](end_span)</div>
-        <div class="shamcash-code-box" id="shamCashCode">a0a9944ba0d44a4b547abb6d1a0f3b72</div>[span_3](start_span)[span_3](end_span)
+        <div class="shamcash-holder">محمد ضياء احمد علي بك</div>
+        <div class="shamcash-code-box" id="shamCashCode">a0a9944ba0d44a4b547abb6d1a0f3b72</div>
 
-        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
-          <a href="110946.jpg" download="diaa-shamcash-qr.jpg" class="btn btn-primary" id="downloadQrBtn">⬇️ تنزيل صورة الباركود</a>[span_4](start_span)[span_4](end_span)
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <a href="110946.jpg" download="diaa-shamcash-qr.jpg" class="btn btn-primary" id="downloadQrBtn">⬇️ تنزيل الباركود</a>
           <button class="btn btn-outline" id="copyCodeBtn">📋 نسخ الرمز</button>
         </div>
 
         <div class="download-note" id="downloadNote">
-          ✅ تم تنزيل الصورة بنجاح! يرجى فتح تطبيق شام كاش، مسح الصورة المحفوظة، وإرسال لقطة شاشة لإشعار التحويل مع طلبك عبر الواتساب لتأكيد الطلب فوراً.
+          ✅ تم تنزيل صورة الباركود بنجاح! افتح تطبيق شام كاش، امسح الصورة المحفوظة، ثم أرسل لقطة شاشة لإشعار التحويل مع طلبك على الواتساب لتأكيد الطلب فوراً.
         </div>
       </div>
     </section>
@@ -864,7 +914,6 @@
       getFirestore, collection, doc, onSnapshot, query, orderBy, updateDoc, increment
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    // Prevent long-press context menu (copy/paste popup) except inside inputs
     document.addEventListener("contextmenu", e => {
       if (!["INPUT", "TEXTAREA"].includes(e.target.tagName)) e.preventDefault();
     });
@@ -980,10 +1029,9 @@
     window.addEventListener("DOMContentLoaded", () => {
       syncCurrencyUI();
       initChat();
-      setTimeout(() => document.getElementById("splash")?.classList.add("hide"), 2200);
+      setTimeout(() => document.getElementById("splash")?.classList.add("hide"), 1500);
     });
 
-    // Firestore Sync
     onSnapshot(doc(db, "settings", "currency"), snap => {
       if (snap.exists() && snap.data().rate > 0) {
         usdToSypRate = Number(snap.data().rate);
@@ -1142,12 +1190,8 @@
         });
       });
 
-      grid.querySelectorAll("[data-like-id]").forEach(btn => {
-        btn.addEventListener("click", () => toggleLike(btn.dataset.likeId));
-      });
-      grid.querySelectorAll("[data-cart-id]").forEach(btn => {
-        btn.addEventListener("click", () => addToCart(btn.dataset.cartId));
-      });
+      grid.querySelectorAll("[data-like-id]").forEach(btn => btn.addEventListener("click", () => toggleLike(btn.dataset.likeId)));
+      grid.querySelectorAll("[data-cart-id]").forEach(btn => btn.addEventListener("click", () => addToCart(btn.dataset.cartId)));
     }
 
     function openProductModal(id) {
@@ -1193,7 +1237,6 @@
       document.getElementById("productModal").classList.add("open");
     }
 
-    // Cart
     function saveCart() {
       localStorage.setItem("diaa_cart", JSON.stringify(cart));
       renderCart();
@@ -1311,12 +1354,11 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     });
 
-    // Sham Cash
     document.getElementById("downloadQrBtn").addEventListener("click", () => {
       setTimeout(() => {
         document.getElementById("downloadNote").classList.add("show");
         notify("تم تنزيل صورة الباركود بنجاح", "success");
-      }, 400);
+      }, 350);
     });
     document.getElementById("copyCodeBtn").addEventListener("click", () => {
       const code = document.getElementById("shamCashCode").textContent.trim();
@@ -1391,7 +1433,7 @@
         return `سعر الصرف المعتمد حالياً في متجر ضياء:\n1 دولار ($) = ${usdToSypRate} ليرة سورية جديدة\nويمكنك التبديل بين العملتين من الزر أعلى الشاشة.`;
       }
       if (t.includes("شام كاش") || t.includes("دفع") || t.includes("تحويل")) {
-        return `يمكنك الدفع عبر شام كاش بسهولة:\n1. انتقل لتبويب "💳 شام كاش".\n2. حمّل صورة الباركود أو انسخ الرمز.\n3. حوّل المبلغ باسم: محمد ضياء احمد علي بك.\n4. أرسل صورة الإشعار مع طلبك على الواتساب.`;[span_5](start_span)[span_5](end_span)
+        return `يمكنك الدفع عبر شام كاش بسهولة:\n1. انتقل لتبويب "💳 شام كاش".\n2. حمّل صورة الباركود أو انسخ الرمز.\n3. حوّل المبلغ باسم: محمد ضياء احمد علي بك.\n4. أرسل صورة الإشعار مع طلبك على الواتساب.`;
       }
       if (t.includes("طلب") || t.includes("واتس") || t.includes("اشتري") || t.includes("سلة")) {
         return `طريقة الطلب:\n1. أضف المنتجات التي تريدها إلى السلة.\n2. افتح زر السلة أسفل الشاشة.\n3. اكتب اسمك وعنوانك واضغط "إرسال الطلب عبر واتساب" ليصلنا للرقم 0947835749.`;
