@@ -67,6 +67,51 @@
       touch-action: pan-y;
     }
 
+    /* Image Loading Indicator (Skeleton + Spinner) */
+    .img-loader-wrap {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .img-loader-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 122, 0, 0.14), transparent);
+      transform: translateX(-100%);
+      animation: shimmerLoad 1.2s infinite;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .img-loader-wrap::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 22px;
+      height: 22px;
+      margin: -11px 0 0 -11px;
+      border: 2.5px solid rgba(255, 122, 0, 0.25);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spinLoad 0.75s linear infinite;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .img-loader-wrap.loaded::before,
+    .img-loader-wrap.loaded::after {
+      display: none;
+    }
+    .img-loader-wrap img {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .img-loader-wrap.loaded img {
+      opacity: 1;
+    }
+    @keyframes shimmerLoad { 100% { transform: translateX(100%); } }
+    @keyframes spinLoad { to { transform: rotate(360deg); } }
+
     /* Splash Screen - 1.5s */
     #splash {
       position: fixed;
@@ -84,27 +129,28 @@
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-logo-wrap {
-      width: 192px;
-      height: 192px;
+      width: 156px;
+      height: 156px;
       border-radius: 50%;
       overflow: hidden;
-      border: none !important;
-      box-shadow: none !important;
-      background: transparent !important;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      margin-top: 8px;
     }
     .splash-logo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.52);
+      transform: scale(1.38);
       animation: pulseLogo 1.5s ease-in-out infinite;
     }
     @keyframes pulseLogo {
-      0%, 100% { transform: scale(1.5); }
-      50% { transform: scale(1.57); }
+      0%, 100% { transform: scale(1.36); }
+      50% { transform: scale(1.42); }
     }
-    .splash-title { font-size: 2.15rem; font-weight: 900; color: var(--accent); }
-    .splash-sub { color: #d8d8d8; font-size: 0.96rem; max-width: 360px; }
+    .splash-title { font-size: 2.05rem; font-weight: 900; color: var(--accent); }
+    .splash-sub { color: #d8d8d8; font-size: 0.94rem; max-width: 360px; }
     .loader-bar {
       width: 210px;
       height: 5px;
@@ -135,42 +181,43 @@
     .nav-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 10px 12px;
+      padding: 9px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: nowrap;
     }
-    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 7px; cursor: pointer; min-width: 0; flex: 1; }
     .brand-logo-wrap {
-      width: 62px;
-      height: 62px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       overflow: hidden;
-      border: none !important;
-      box-shadow: none !important;
-      background: transparent !important;
+      border: none;
+      box-shadow: none;
+      background: transparent;
       flex-shrink: 0;
+      margin-top: 3px;
     }
     .brand-logo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.52);
+      transform: scale(1.38);
     }
-    .brand-name { font-size: 1.15rem; font-weight: 900; color: var(--accent); line-height: 1.1; display: block; white-space: nowrap; }
-    .brand-tag { font-size: 0.72rem; color: var(--muted); display: block; white-space: nowrap; }
-    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .brand-name { font-size: 1.02rem; font-weight: 900; color: var(--accent); line-height: 1.1; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-tag { font-size: 0.68rem; color: var(--muted); display: block; white-space: nowrap; }
+    .nav-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .lang-select {
       font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 8px;
-      font-size: 0.76rem;
+      border-radius: 9px;
+      padding: 6px 6px;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
       outline: none;
@@ -214,14 +261,14 @@
       font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
       border: none;
       border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.8rem;
+      padding: 7px 9px;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
       flex-shrink: 0;
       transition: transform 0.15s ease, background 0.2s ease;
@@ -235,7 +282,7 @@
     .btn-danger { background: rgba(255, 77, 79, 0.15); color: var(--danger); border: 1px solid rgba(255, 77, 79, 0.4); }
     .btn-whatsapp { background: #25d366; color: #081c0f; font-weight: 900; }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 16px 12px 118px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px 12px 132px; }
     .view-section { display: none; animation: fadeIn 0.22s ease; }
     .view-section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -245,21 +292,21 @@
       background: linear-gradient(155deg, #1f1205 0%, var(--surface) 75%);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px 18px;
+      padding: 24px 18px 26px;
       text-align: center;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
     [data-theme="light"] .hero-card { background: linear-gradient(155deg, #fff3e6 0%, #ffffff 75%); }
     .hero-logo-wrap {
-      width: 184px;
-      height: 184px;
+      width: 146px;
+      height: 146px;
       border-radius: 50%;
       overflow: hidden;
-      margin: 0 auto 14px;
-      border: none !important;
-      box-shadow: none !important;
-      background: transparent !important;
+      margin: 14px auto 16px;
+      border: none;
+      box-shadow: none;
+      background: transparent;
     }
     .hero-logo-wrap img {
       width: 100%;
@@ -270,33 +317,18 @@
       will-change: transform;
     }
     @keyframes heroLogoSwingWiggle {
-      0%, 100% {
-        transform: scale(1.52) rotate(0deg) translateY(0px);
-      }
-      18% {
-        transform: scale(1.54) rotate(-3.2deg) translateY(-2px);
-      }
-      36% {
-        transform: scale(1.53) rotate(3deg) translateY(1px);
-      }
-      52% {
-        transform: scale(1.55) rotate(-1.4deg) translateX(-1.5px);
-      }
-      64% {
-        transform: scale(1.55) rotate(1.4deg) translateX(1.5px);
-      }
-      80% {
-        transform: scale(1.53) rotate(-1.8deg) translateY(-1px);
-      }
+      0%, 100% { transform: scale(1.36) rotate(0deg) translateY(0px); }
+      18% { transform: scale(1.38) rotate(-3deg) translateY(-2px); }
+      36% { transform: scale(1.37) rotate(2.8deg) translateY(1px); }
+      52% { transform: scale(1.39) rotate(-1.3deg) translateX(-1.5px); }
+      64% { transform: scale(1.39) rotate(1.3deg) translateX(1.5px); }
+      80% { transform: scale(1.37) rotate(-1.6deg) translateY(-1px); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-logo-wrap img {
-        animation: none;
-        transform: scale(1.52);
-      }
+      .hero-logo-wrap img { animation: none; transform: scale(1.36); }
     }
-    .hero-card h1 { font-size: 1.65rem; font-weight: 900; color: var(--accent); margin-bottom: 6px; }
-    .hero-card p { color: var(--muted); max-width: 600px; margin: 0 auto 16px; font-size: 0.94rem; }
+    .hero-card h1 { font-size: 1.55rem; font-weight: 900; color: var(--accent); margin-bottom: 6px; }
+    .hero-card p { color: var(--muted); max-width: 600px; margin: 0 auto 16px; font-size: 0.92rem; }
 
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; }
     .info-box { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); }
@@ -341,13 +373,13 @@
     }
     .product-card:hover { border-color: var(--accent); transform: translateY(-2px); }
     .product-img-box { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #0d0d0d; overflow: hidden; cursor: pointer; }
-    .product-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .product-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease, opacity 0.25s ease; }
     .product-img-box:hover img { transform: scale(1.04); }
     .img-count-badge {
       position: absolute; top: 8px; inset-inline-end: 8px;
       background: rgba(0, 0, 0, 0.78); color: var(--accent);
       border: 1px solid var(--border); font-size: 0.68rem; font-weight: 800;
-      padding: 2px 8px; border-radius: 999px;
+      padding: 2px 8px; border-radius: 999px; z-index: 4;
     }
     .heart-burst {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
@@ -437,7 +469,7 @@
     /* Floating Cart - Clean & Unclipped */
     .fab-cart {
       position: fixed;
-      bottom: 16px;
+      bottom: 18px;
       right: 16px;
       z-index: 200;
       background: var(--accent);
@@ -521,8 +553,8 @@
 
   <!-- Splash Screen (1.5s) -->
   <div id="splash">
-    <div class="splash-logo-wrap">
-      <img src="diaa.jpg" alt="شعار متجر ضياء" onerror="this.style.display='none'">
+    <div class="splash-logo-wrap img-loader-wrap">
+      <img src="diaa.jpg" alt="شعار متجر ضياء" data-img-loader onerror="this.style.display='none'">
     </div>
     <div class="splash-title" data-i18n="brandName">متجر ضياء</div>
     <p class="splash-sub" data-i18n="splashSub">أهلاً بك في عالم الفخامة والاختيارات المميزة</p>
@@ -533,8 +565,8 @@
   <header>
     <div class="nav-container">
       <div class="brand" id="brandHomeBtn">
-        <div class="brand-logo-wrap">
-          <img src="diaa.jpg" alt="متجر ضياء" onerror="this.style.display='none'">
+        <div class="brand-logo-wrap img-loader-wrap">
+          <img src="diaa.jpg" alt="متجر ضياء" data-img-loader onerror="this.style.display='none'">
         </div>
         <div>
           <span class="brand-name" data-i18n="brandName">متجر ضياء</span>
@@ -568,8 +600,8 @@
     <!-- 1. Home View -->
     <section id="homeView" class="view-section active">
       <div class="hero-card">
-        <div class="hero-logo-wrap">
-          <img src="diaa.jpg" alt="متجر ضياء" onerror="this.style.display='none'">
+        <div class="hero-logo-wrap img-loader-wrap">
+          <img src="diaa.jpg" alt="متجر ضياء" data-img-loader onerror="this.style.display='none'">
         </div>
         <h1 data-i18n="brandName">متجر ضياء</h1>
         <p data-i18n="heroDesc">تجربة تسوق أنيقة وسريعة، أسعار محدثة لحظياً بالدولار والليرة السورية الجديدة، سلة مشتريات سهلة وطلب مباشر عبر واتساب أو الدفع عبر شام كاش.</p>
@@ -619,8 +651,8 @@
         <h2 style="color:var(--accent); font-weight:900; margin-bottom:4px;" data-i18n="tabShamCash">الدفع عبر شام كاش</h2>
         <p style="font-size:0.86rem; color:var(--muted);" data-i18n="shamSub">امسح رمز QR أو نزّل الصورة للدفع المباشر</p>
 
-        <div class="shamcash-qr-frame">
-          <img src="110946.jpg" alt="QR شام كاش - محمد ضياء احمد علي بك" id="shamCashImg">
+        <div class="shamcash-qr-frame img-loader-wrap">
+          <img src="110946.jpg" alt="QR شام كاش - محمد ضياء احمد علي بك" id="shamCashImg" data-img-loader>
         </div>
 
         <div class="shamcash-holder">محمد ضياء احمد علي بك</div>
@@ -700,6 +732,18 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
     import { getFirestore, collection, doc, onSnapshot, query, orderBy, updateDoc, increment } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    function bindImageLoaders(root = document) {
+      root.querySelectorAll("img[data-img-loader]").forEach(img => {
+        const wrap = img.closest(".img-loader-wrap");
+        if (!wrap) return;
+        const done = () => wrap.classList.add("loaded");
+        if (img.complete && img.naturalWidth > 0) done();
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", done, { once: true });
+      });
+    }
+    bindImageLoaders();
 
     document.addEventListener("contextmenu", e => {
       if (!["INPUT", "TEXTAREA"].includes(e.target.tagName)) e.preventDefault();
@@ -1017,9 +1061,9 @@
         const likeCount = Math.max(0, Number(p.likes) || 0);
         return `
           <article class="product-card" data-id="${p.id}">
-            <div class="product-img-box" data-img-id="${p.id}">
+            <div class="product-img-box img-loader-wrap" data-img-id="${p.id}">
               ${imgs.length > 1 ? `<span class="img-count-badge">${t().imgsBadge(imgs.length)}</span>` : ""}
-              <img src="${imgs[0]}" alt="${p.name}" loading="lazy" onerror="this.src='diaa.jpg'">
+              <img src="${imgs[0]}" alt="${p.name}" loading="lazy" data-img-loader onerror="this.src='diaa.jpg'">
             </div>
             <div class="product-body">
               <span class="product-cat-tag">${getCatName(p.categoryId)}</span>
@@ -1033,6 +1077,8 @@
           </article>
         `;
       }).join("");
+
+      bindImageLoaders(grid);
 
       grid.querySelectorAll(".product-img-box").forEach(box => {
         let tapTimer = null;
@@ -1051,9 +1097,10 @@
       if (!p) return;
       const imgs = Array.isArray(p.images) && p.images.length ? p.images : ["diaa.jpg"];
       document.getElementById("prodModalTitle").textContent = p.name;
-      document.getElementById("prodModalBody").innerHTML = `
-        <div style="border-radius:12px; overflow:hidden; background:#000; margin-bottom:10px;">
-          <img id="modalMainImg" src="${imgs[0]}" style="width:100%; max-height:300px; object-fit:contain; display:block;" onerror="this.src='diaa.jpg'">
+      const body = document.getElementById("prodModalBody");
+      body.innerHTML = `
+        <div class="img-loader-wrap" style="border-radius:12px; overflow:hidden; background:#000; margin-bottom:10px;">
+          <img id="modalMainImg" src="${imgs[0]}" data-img-loader style="width:100%; max-height:300px; object-fit:contain; display:block;" onerror="this.src='diaa.jpg'">
         </div>
         ${imgs.length > 1 ? `<div class="thumbs-row">${imgs.map((src, i) => `<button class="thumb-btn ${i === 0 ? "active" : ""}" data-src="${src}"><img src="${src}" onerror="this.src='diaa.jpg'"></button>`).join("")}</div>` : ""}
         <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0;">
@@ -1063,9 +1110,14 @@
         <p style="font-size:0.9rem; color:var(--muted); white-space:pre-line; background:var(--surface-2); padding:12px; border-radius:12px; margin-bottom:12px;">${p.description || ""}</p>
         <button class="btn btn-primary" style="width:100%; padding:11px;" id="modalAddCartBtn">${t().addCart}</button>
       `;
+      bindImageLoaders(body);
       document.querySelectorAll(".thumb-btn").forEach(btn => btn.addEventListener("click", () => {
         document.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active"); document.getElementById("modalMainImg").src = btn.dataset.src;
+        btn.classList.add("active");
+        const mainImg = document.getElementById("modalMainImg");
+        mainImg.closest(".img-loader-wrap")?.classList.remove("loaded");
+        mainImg.src = btn.dataset.src;
+        bindImageLoaders(body);
       }));
       document.getElementById("modalAddCartBtn").addEventListener("click", () => { addToCart(p.id); closeModal("productModal"); });
       document.getElementById("productModal").classList.add("open");
