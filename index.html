@@ -112,6 +112,37 @@
     @keyframes shimmerLoad { 100% { transform: translateX(100%); } }
     @keyframes spinLoad { to { transform: rotate(360deg); } }
 
+    /* Seamless Black Blending for Logos */
+    .splash-logo-wrap,
+    .brand-logo-wrap,
+    .hero-logo-wrap {
+      position: relative;
+      border-radius: 50%;
+      overflow: hidden;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      -webkit-mask-image: radial-gradient(circle, #000 58%, rgba(0, 0, 0, 0.55) 72%, transparent 86%);
+      mask-image: radial-gradient(circle, #000 58%, rgba(0, 0, 0, 0.55) 72%, transparent 86%);
+    }
+    .splash-logo-wrap img,
+    .brand-logo-wrap img,
+    .hero-logo-wrap img {
+      mix-blend-mode: lighten;
+      filter: contrast(1.16) brightness(1.04) saturate(1.12);
+    }
+    [data-theme="light"] .brand-logo-wrap,
+    [data-theme="light"] .hero-logo-wrap {
+      background: #080808;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    [data-theme="light"] .brand-logo-wrap img,
+    [data-theme="light"] .hero-logo-wrap img {
+      mix-blend-mode: normal;
+      filter: contrast(1.12);
+    }
+
     /* Splash Screen - 1.5s */
     #splash {
       position: fixed;
@@ -131,11 +162,6 @@
     .splash-logo-wrap {
       width: 156px;
       height: 156px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: none;
-      box-shadow: none;
-      background: transparent;
       margin-top: 8px;
     }
     .splash-logo-wrap img {
@@ -192,11 +218,6 @@
     .brand-logo-wrap {
       width: 48px;
       height: 48px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: none;
-      box-shadow: none;
-      background: transparent;
       flex-shrink: 0;
       margin-top: 3px;
     }
@@ -301,12 +322,7 @@
     .hero-logo-wrap {
       width: 146px;
       height: 146px;
-      border-radius: 50%;
-      overflow: hidden;
       margin: 14px auto 16px;
-      border: none;
-      box-shadow: none;
-      background: transparent;
     }
     .hero-logo-wrap img {
       width: 100%;
