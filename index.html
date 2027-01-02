@@ -113,6 +113,11 @@
     @keyframes spinLoad { to { transform: rotate(360deg); } }
 
     /* Seamless Black Blending for Logos */
+    .splash-logo-wrap.img-loader-wrap,
+    .brand-logo-wrap.img-loader-wrap,
+    .hero-logo-wrap.img-loader-wrap {
+      background: transparent;
+    }
     .splash-logo-wrap,
     .brand-logo-wrap,
     .hero-logo-wrap {
@@ -122,14 +127,18 @@
       border: none;
       box-shadow: none;
       background: transparent;
-      -webkit-mask-image: radial-gradient(circle, #000 58%, rgba(0, 0, 0, 0.55) 72%, transparent 86%);
-      mask-image: radial-gradient(circle, #000 58%, rgba(0, 0, 0, 0.55) 72%, transparent 86%);
+      -webkit-mask-image: radial-gradient(circle, #000 50%, rgba(0, 0, 0, 0.35) 66%, transparent 74%);
+      mask-image: radial-gradient(circle, #000 50%, rgba(0, 0, 0, 0.35) 66%, transparent 74%);
     }
     .splash-logo-wrap img,
     .brand-logo-wrap img,
     .hero-logo-wrap img {
-      mix-blend-mode: lighten;
-      filter: contrast(1.16) brightness(1.04) saturate(1.12);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      mix-blend-mode: screen;
+      filter: contrast(1.22) brightness(1.06) saturate(1.15);
     }
     [data-theme="light"] .brand-logo-wrap,
     [data-theme="light"] .hero-logo-wrap {
@@ -160,20 +169,17 @@
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-logo-wrap {
-      width: 156px;
-      height: 156px;
+      width: 148px;
+      height: 148px;
       margin-top: 8px;
     }
     .splash-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.38);
+      transform: scale(1.15);
       animation: pulseLogo 1.5s ease-in-out infinite;
     }
     @keyframes pulseLogo {
-      0%, 100% { transform: scale(1.36); }
-      50% { transform: scale(1.42); }
+      0%, 100% { transform: scale(1.14); }
+      50% { transform: scale(1.20); }
     }
     .splash-title { font-size: 2.05rem; font-weight: 900; color: var(--accent); }
     .splash-sub { color: #d8d8d8; font-size: 0.94rem; max-width: 360px; }
@@ -216,16 +222,13 @@
     }
     .brand { display: flex; align-items: center; gap: 7px; cursor: pointer; min-width: 0; flex: 1; }
     .brand-logo-wrap {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .brand-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.38);
+      transform: scale(1.15);
     }
     .brand-name { font-size: 1.02rem; font-weight: 900; color: var(--accent); line-height: 1.1; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-tag { font-size: 0.68rem; color: var(--muted); display: block; white-space: nowrap; }
@@ -320,28 +323,25 @@
     }
     [data-theme="light"] .hero-card { background: linear-gradient(155deg, #fff3e6 0%, #ffffff 75%); }
     .hero-logo-wrap {
-      width: 146px;
-      height: 146px;
+      width: 142px;
+      height: 142px;
       margin: 14px auto 16px;
     }
     .hero-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
       transform-origin: center center;
       animation: heroLogoSwingWiggle 4.2s ease-in-out infinite;
       will-change: transform;
     }
     @keyframes heroLogoSwingWiggle {
-      0%, 100% { transform: scale(1.36) rotate(0deg) translateY(0px); }
-      18% { transform: scale(1.38) rotate(-3deg) translateY(-2px); }
-      36% { transform: scale(1.37) rotate(2.8deg) translateY(1px); }
-      52% { transform: scale(1.39) rotate(-1.3deg) translateX(-1.5px); }
-      64% { transform: scale(1.39) rotate(1.3deg) translateX(1.5px); }
-      80% { transform: scale(1.37) rotate(-1.6deg) translateY(-1px); }
+      0%, 100% { transform: scale(1.14) rotate(0deg) translateY(0px); }
+      18% { transform: scale(1.16) rotate(-3deg) translateY(-2px); }
+      36% { transform: scale(1.15) rotate(2.8deg) translateY(1px); }
+      52% { transform: scale(1.17) rotate(-1.3deg) translateX(-1.5px); }
+      64% { transform: scale(1.17) rotate(1.3deg) translateX(1.5px); }
+      80% { transform: scale(1.15) rotate(-1.6deg) translateY(-1px); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-logo-wrap img { animation: none; transform: scale(1.36); }
+      .hero-logo-wrap img { animation: none; transform: scale(1.14); }
     }
     .hero-card h1 { font-size: 1.55rem; font-weight: 900; color: var(--accent); margin-bottom: 6px; }
     .hero-card p { color: var(--muted); max-width: 600px; margin: 0 auto 16px; font-size: 0.92rem; }
@@ -424,7 +424,42 @@
       display: inline-flex; align-items: center; gap: 4px;
     }
     .like-btn.liked { border-color: #ff4d4f; color: #ff4d4f; background: rgba(255, 77, 79, 0.12); }
-    .add-cart-btn { flex: 1; padding: 7px 6px; font-size: 0.76rem; }
+
+    /* Card Qty +/- Controls */
+    .card-qty-wrap {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 4px;
+    }
+    .card-qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .card-qty-btn:active { transform: scale(0.92); }
+    .card-qty-val {
+      font-size: 0.82rem;
+      font-weight: 900;
+      min-width: 24px;
+      text-align: center;
+      color: var(--text);
+    }
 
     /* Sham Cash Pro Card */
     .shamcash-card {
@@ -482,7 +517,7 @@
     }
     .quick-chip:hover { background: var(--accent); color: var(--accent-contrast); }
 
-    /* Floating Cart - Clean & Unclipped */
+    /* Floating Cart */
     .fab-cart {
       position: fixed;
       bottom: 18px;
@@ -644,7 +679,7 @@
 
       <h2 class="section-title" data-i18n="catsTitle">📂 الأقسام المتوفرة</h2>
       <div class="home-cats-grid" id="homeCatsGrid">
-        <div class="empty-state">جاري تحميل الأقسام من الخادم...</div>
+        <div class="empty-state" data-i18n="loadingCats">جاري تحميل الأقسام من الخادم...</div>
       </div>
     </section>
 
@@ -656,7 +691,7 @@
       </div>
       <div class="cats-pills" id="catsPillsBar"></div>
       <div class="products-grid" id="productsGrid">
-        <div class="empty-state">جاري تحميل المنتجات...</div>
+        <div class="empty-state" data-i18n="loadingProducts">جاري تحميل المنتجات...</div>
       </div>
     </section>
 
@@ -712,7 +747,7 @@
   <div class="modal-backdrop" id="productModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="prodModalTitle">تفاصيل المنتج</h3>
+        <h3 id="prodModalTitle" data-i18n="prodDetails">تفاصيل المنتج</h3>
         <button class="close-btn" onclick="closeModal('productModal')">✕</button>
       </div>
       <div id="prodModalBody"></div>
@@ -781,6 +816,7 @@
 
     const WHATSAPP_NUMBER = "963947835749";
     const DEFAULT_RATE = 143;
+    const MAX_QTY = 100;
 
     const I18N = {
       ar: {
@@ -791,7 +827,8 @@
         infoCurrencyTitle: "💱 تحويل عملة تلقائي", infoCurrencyDesc: "يمكنك التبديل في أي لحظة بين الدولار ($) والليرة السورية الجديدة (ل.س جديدة) حسب سعر الصرف المعتمد حالياً.",
         infoCartTitle: "🛒 سلة ذكية وطلب واتساب", infoCartDesc: "أضف كل المنتجات التي تريدها إلى السلة وأرسل طلبك برسالة مرتبة وأنيقة مباشرة للرقم 0947835749.",
         infoLikeTitle: "❤️ أعجبك المنتج؟", infoLikeDesc: "اضغط مرتين متتاليتين على صورة المنتج أو استخدم زر القلب أسفل البطاقة للإعجاب به.",
-        catsTitle: "📂 الأقسام المتوفرة", searchPh: "ابحث عن منتج أو تفصيل...",
+        catsTitle: "📂 الأقسام المتوفرة", loadingCats: "جاري تحميل الأقسام من الخادم...", loadingProducts: "جاري تحميل المنتجات...",
+        searchPh: "ابحث عن منتج أو تفصيل...", prodDetails: "تفاصيل المنتج",
         shamBadge: "⚡ بوابة دفع رسمية معتمدة", shamSub: "امسح رمز QR أو نزّل الصورة للدفع المباشر",
         downloadQr: "⬇️ تنزيل الباركود", copyCode: "📋 نسخ الرمز",
         downloadNote: "✅ تم تنزيل صورة الباركود بنجاح! افتح تطبيق شام كاش، امسح الصورة المحفوظة، ثم أرسل لقطة شاشة لإشعار التحويل مع طلبك على الواتساب لتأكيد الطلب فوراً.",
@@ -799,7 +836,11 @@
         chatPh: "اكتب سؤالك هنا...", send: "إرسال", cart: "السلة", cartTitle: "🛒 سلة المشتريات",
         total: "المجموع الإجمالي:", namePh: "الاسم الكامل *", addrPh: "العنوان / المحافظة ورقم التواصل *",
         payCod: "الدفع عند الاستلام", paySham: "شام كاش (تحويل مسبق)", orderWa: "📲 إرسال الطلب عبر واتساب", clearCart: "🗑️ تفريغ السلة",
-        rateLabel: (r) => `1$ = ${r} ل.س جديدة`, sypSuffix: "ل.س جديدة", allCats: "الكل", addCart: "+ للسلة", imgsBadge: (n) => `${n} صور`
+        rateLabel: (r) => `1$ = ${r} ل.س جديدة`, sypSuffix: "ل.س جديدة", allCats: "الكل", addCart: "+ للسلة", imgsBadge: (n) => `${n} صور`,
+        maxResetToast: "تم الوصول للحد الأقصى (100) وإعادة العداد للصفر", fillFieldsToast: "يرجى تعبئة الاسم والعنوان ورقم التواصل",
+        copiedToast: "تم نسخ الرمز", connErrToast: "خطأ في الاتصال", banMsg: (mm, ss) => `⛔ تم حظرك مؤقتاً: ${mm}:${ss}`,
+        quickLabels: { rate: "💵 سعر الصرف", sham: "💳 شام كاش", cats: "📂 الأقسام", order: "📲 الطلب" },
+        generalCat: "عام"
       },
       en: {
         dir: "ltr", brandName: "Diaa Store", splashSub: "Welcome to a world of luxury and curated picks",
@@ -809,7 +850,8 @@
         infoCurrencyTitle: "💱 Instant Currency", infoCurrencyDesc: "Switch anytime between USD ($) and New SYP based on the live exchange rate.",
         infoCartTitle: "🛒 Smart Cart & WhatsApp", infoCartDesc: "Add items to your cart and send a clean order directly to 0947835749.",
         infoLikeTitle: "❤️ Love an Item?", infoLikeDesc: "Double-tap any product image or use the heart button to like it.",
-        catsTitle: "📂 Categories", searchPh: "Search products...",
+        catsTitle: "📂 Categories", loadingCats: "Loading categories...", loadingProducts: "Loading products...",
+        searchPh: "Search products...", prodDetails: "Product Details",
         shamBadge: "⚡ Official Payment Gateway", shamSub: "Scan the QR code or download it to pay directly",
         downloadQr: "⬇️ Download QR", copyCode: "📋 Copy Code",
         downloadNote: "✅ QR downloaded! Open ShamCash, scan the saved image, and send the transfer screenshot with your WhatsApp order.",
@@ -817,7 +859,11 @@
         chatPh: "Type your question...", send: "Send", cart: "Cart", cartTitle: "🛒 Shopping Cart",
         total: "Total:", namePh: "Full Name *", addrPh: "Address / City & Phone *",
         payCod: "Cash on Delivery", paySham: "ShamCash (Prepaid)", orderWa: "📲 Order on WhatsApp", clearCart: "🗑️ Clear Cart",
-        rateLabel: (r) => `1$ = ${r} New SYP`, sypSuffix: "New SYP", allCats: "All", addCart: "+ Cart", imgsBadge: (n) => `${n} imgs`
+        rateLabel: (r) => `1$ = ${r} New SYP`, sypSuffix: "New SYP", allCats: "All", addCart: "+ Cart", imgsBadge: (n) => `${n} imgs`,
+        maxResetToast: "Max limit (100) reached — reset to 0", fillFieldsToast: "Please enter name, address, and phone",
+        copiedToast: "Code copied", connErrToast: "Connection error", banMsg: (mm, ss) => `⛔ Temporarily banned: ${mm}:${ss}`,
+        quickLabels: { rate: "💵 Rate", sham: "💳 ShamCash", cats: "📂 Categories", order: "📲 Order" },
+        generalCat: "General"
       },
       fr: {
         dir: "ltr", brandName: "Diaa Store", splashSub: "Bienvenue dans un univers d'élégance et de qualité",
@@ -827,7 +873,8 @@
         infoCurrencyTitle: "💱 Conversion instantanée", infoCurrencyDesc: "Basculez entre USD ($) et nouvelle SYP selon le taux en vigueur.",
         infoCartTitle: "🛒 Panier & WhatsApp", infoCartDesc: "Envoyez votre commande directement au 0947835749.",
         infoLikeTitle: "❤️ Coup de cœur ?", infoLikeDesc: "Double-cliquez sur l'image ou utilisez le cœur pour aimer.",
-        catsTitle: "📂 Catégories", searchPh: "Rechercher un produit...",
+        catsTitle: "📂 Catégories", loadingCats: "Chargement des catégories...", loadingProducts: "Chargement des produits...",
+        searchPh: "Rechercher un produit...", prodDetails: "Détails du produit",
         shamBadge: "⚡ Paiement officiel", shamSub: "Scannez le QR ou téléchargez l'image",
         downloadQr: "⬇️ Télécharger QR", copyCode: "📋 Copier le code",
         downloadNote: "✅ QR téléchargé ! Ouvrez ShamCash, scannez l'image et envoyez la capture sur WhatsApp.",
@@ -835,7 +882,11 @@
         chatPh: "Posez votre question...", send: "Envoyer", cart: "Panier", cartTitle: "🛒 Panier",
         total: "Total :", namePh: "Nom complet *", addrPh: "Adresse / Ville & Téléphone *",
         payCod: "Paiement à la livraison", paySham: "ShamCash (Prépaiement)", orderWa: "📲 Commander sur WhatsApp", clearCart: "🗑️ Vider le panier",
-        rateLabel: (r) => `1$ = ${r} SYP`, sypSuffix: "SYP", allCats: "Tout", addCart: "+ Panier", imgsBadge: (n) => `${n} photos`
+        rateLabel: (r) => `1$ = ${r} SYP`, sypSuffix: "SYP", allCats: "Tout", addCart: "+ Panier", imgsBadge: (n) => `${n} photos`,
+        maxResetToast: "Limite max (100) atteinte — remise à 0", fillFieldsToast: "Veuillez remplir le nom, l'adresse et le téléphone",
+        copiedToast: "Code copié", connErrToast: "Erreur de connexion", banMsg: (mm, ss) => `⛔ Bloqué temporairement : ${mm}:${ss}`,
+        quickLabels: { rate: "💵 Taux", sham: "💳 ShamCash", cats: "📂 Catégories", order: "📲 Commande" },
+        generalCat: "Général"
       },
       tr: {
         dir: "ltr", brandName: "Diaa Store", splashSub: "Lüks ve seçkin ürünlerin dünyasına hoş geldiniz",
@@ -845,7 +896,8 @@
         infoCurrencyTitle: "💱 Anında Kur", infoCurrencyDesc: "Güncel kura göre USD ($) ve yeni SYP arasında geçiş yapın.",
         infoCartTitle: "🛒 Sepet & WhatsApp", infoCartDesc: "Siparişinizi doğrudan 0947835749 numarasına gönderin.",
         infoLikeTitle: "❤️ Beğendiniz mi?", infoLikeDesc: "Ürün görseline çift dokunun veya kalp butonunu kullanın.",
-        catsTitle: "📂 Kategoriler", searchPh: "Ürün ara...",
+        catsTitle: "📂 Kategoriler", loadingCats: "Kategoriler yükleniyor...", loadingProducts: "Ürünler yükleniyor...",
+        searchPh: "Ürün ara...", prodDetails: "Ürün Detayları",
         shamBadge: "⚡ Resmi Ödeme", shamSub: "QR kodu tarayın veya indirip ödeyin",
         downloadQr: "⬇️ QR İndir", copyCode: "📋 Kodu Kopyala",
         downloadNote: "✅ QR indirildi! ShamCash uygulamasında tarayın ve dekontu WhatsApp siparişinizle paylaşın.",
@@ -853,7 +905,11 @@
         chatPh: "Sorunuzu yazın...", send: "Gönder", cart: "Sepet", cartTitle: "🛒 Alışveriş Sepeti",
         total: "Toplam:", namePh: "Ad Soyad *", addrPh: "Adres / Şehir ve Telefon *",
         payCod: "Kapıda Ödeme", paySham: "ShamCash (Ön Ödeme)", orderWa: "📲 WhatsApp Sipariş", clearCart: "🗑️ Sepeti Temizle",
-        rateLabel: (r) => `1$ = ${r} SYP`, sypSuffix: "SYP", allCats: "Tümü", addCart: "+ Sepet", imgsBadge: (n) => `${n} görsel`
+        rateLabel: (r) => `1$ = ${r} SYP`, sypSuffix: "SYP", allCats: "Tümü", addCart: "+ Sepet", imgsBadge: (n) => `${n} görsel`,
+        maxResetToast: "Maksimum sınır (100) — 0'a sıfırlandı", fillFieldsToast: "Lütfen ad, adres ve telefon girin",
+        copiedToast: "Kod kopyalandı", connErrToast: "Bağlantı hatası", banMsg: (mm, ss) => `⛔ Geçici engel: ${mm}:${ss}`,
+        quickLabels: { rate: "💵 Kur", sham: "💳 ShamCash", cats: "📂 Kategoriler", order: "📲 Sipariş" },
+        generalCat: "Genel"
       }
     };
 
@@ -869,6 +925,19 @@
 
     const t = () => I18N[currentLang] || I18N.ar;
 
+    function renderQuickPrompts() {
+      const qp = document.getElementById("quickPrompts");
+      const ql = t().quickLabels;
+      const items = [
+        { lbl: ql.rate, q: "rate" },
+        { lbl: ql.sham, q: "shamcash" },
+        { lbl: ql.cats, q: "categories" },
+        { lbl: ql.order, q: "order" }
+      ];
+      qp.innerHTML = items.map(i => `<button class="quick-chip" data-q="${i.q}">${i.lbl}</button>`).join("");
+      qp.querySelectorAll(".quick-chip").forEach(btn => btn.addEventListener("click", () => handleChatSend(btn.dataset.q)));
+    }
+
     function applyLang() {
       const dict = t();
       document.documentElement.lang = currentLang;
@@ -882,6 +951,8 @@
       document.getElementById("custName").placeholder = dict.namePh;
       document.getElementById("custAddress").placeholder = dict.addrPh;
       document.getElementById("rateHeaderLabel").textContent = dict.rateLabel(usdToSypRate);
+      renderQuickPrompts();
+      updateBanUI();
       renderCategories();
       renderProducts();
       renderCart();
@@ -1001,14 +1072,14 @@
 
     function getCatName(catId) {
       const found = categories.find(c => c.id === catId || c.name === catId);
-      return found ? found.name : (catId || "General");
+      return found ? found.name : (catId || t().generalCat);
     }
 
     function renderCategories() {
       const homeGrid = document.getElementById("homeCatsGrid");
       const pillsBar = document.getElementById("catsPillsBar");
       if (!categories.length) {
-        homeGrid.innerHTML = `<div class="empty-state">...</div>`;
+        homeGrid.innerHTML = `<div class="empty-state">${t().loadingCats}</div>`;
         pillsBar.innerHTML = `<button class="cat-pill active" data-cat="ALL">${t().allCats}</button>`;
         return;
       }
@@ -1053,7 +1124,7 @@
           if (cardImgBox) spawnHeart(cardImgBox);
           await updateDoc(ref, { likes: increment(1) });
         }
-      } catch (err) { notify("Connection error", "error"); }
+      } catch (err) { notify(t().connErrToast, "error"); }
       renderProducts();
     }
 
@@ -1061,6 +1132,42 @@
       const h = document.createElement("span");
       h.className = "heart-burst"; h.textContent = "❤️";
       box.appendChild(h); setTimeout(() => h.remove(), 750);
+    }
+
+    function getCartQty(id) {
+      const item = cart.find(i => i.id === id);
+      return item ? item.qty : 0;
+    }
+
+    function changeProductQty(id, delta) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const idx = cart.findIndex(i => i.id === id);
+      const current = idx > -1 ? cart[idx].qty : 0;
+      let next = current + delta;
+
+      if (next > MAX_QTY) {
+        next = 0;
+        notify(t().maxResetToast, "info");
+      } else if (next < 0) {
+        next = 0;
+      }
+
+      if (next === 0) {
+        if (idx > -1) cart.splice(idx, 1);
+      } else if (idx > -1) {
+        cart[idx].qty = next;
+      } else {
+        cart.push({
+          id: p.id,
+          name: p.name,
+          price: Number(p.price) || 0,
+          img: (p.images && p.images[0]) || "diaa.jpg",
+          qty: next
+        });
+      }
+      saveCart();
+      renderProducts();
     }
 
     function renderProducts() {
@@ -1071,10 +1178,12 @@
         return matchCat && (!searchQuery || text.includes(searchQuery));
       });
       if (!filtered.length) { grid.innerHTML = `<div class="empty-state">—</div>`; return; }
+
       grid.innerHTML = filtered.map(p => {
         const imgs = Array.isArray(p.images) && p.images.length ? p.images : ["diaa.jpg"];
         const isLiked = likedIds.has(p.id);
         const likeCount = Math.max(0, Number(p.likes) || 0);
+        const qty = getCartQty(p.id);
         return `
           <article class="product-card" data-id="${p.id}">
             <div class="product-img-box img-loader-wrap" data-img-id="${p.id}">
@@ -1088,7 +1197,11 @@
             </div>
             <div class="product-footer">
               <button class="like-btn ${isLiked ? "liked" : ""}" data-like-id="${p.id}">${isLiked ? "❤️" : "🤍"} <span>${likeCount}</span></button>
-              <button class="btn btn-primary add-cart-btn" data-cart-id="${p.id}">${t().addCart}</button>
+              <div class="card-qty-wrap">
+                <button class="card-qty-btn" data-qty-dec="${p.id}">-</button>
+                <span class="card-qty-val">${qty}</span>
+                <button class="card-qty-btn" data-qty-inc="${p.id}">+</button>
+              </div>
             </div>
           </article>
         `;
@@ -1105,7 +1218,8 @@
         });
       });
       grid.querySelectorAll("[data-like-id]").forEach(btn => btn.addEventListener("click", () => toggleLike(btn.dataset.likeId)));
-      grid.querySelectorAll("[data-cart-id]").forEach(btn => btn.addEventListener("click", () => addToCart(btn.dataset.cartId)));
+      grid.querySelectorAll("[data-qty-inc]").forEach(btn => btn.addEventListener("click", () => changeProductQty(btn.dataset.qtyInc, 1)));
+      grid.querySelectorAll("[data-qty-dec]").forEach(btn => btn.addEventListener("click", () => changeProductQty(btn.dataset.qtyDec, -1)));
     }
 
     function openProductModal(id) {
@@ -1141,12 +1255,8 @@
 
     function saveCart() { localStorage.setItem("diaa_cart", JSON.stringify(cart)); renderCart(); }
     function addToCart(id) {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      const existing = cart.find(i => i.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id: p.id, name: p.name, price: Number(p.price) || 0, img: (p.images && p.images[0]) || "diaa.jpg", qty: 1 });
-      saveCart(); notify("🛒", "success");
+      changeProductQty(id, 1);
+      notify("🛒", "success");
     }
 
     function renderCart() {
@@ -1158,22 +1268,22 @@
       let totalUsd = 0;
       container.innerHTML = cart.map(item => {
         totalUsd += item.price * item.qty;
-        return `<div class="cart-item"><img src="${item.img}" onerror="this.src='diaa.jpg'"><div class="cart-item-info"><strong>${item.name}</strong><span>${formatPrice(item.price)} × ${item.qty}</span></div><div class="qty-controls"><button class="qty-btn" data-dec="${item.id}">-</button><span style="font-weight:800; min-width:18px; text-align:center;">${item.qty}</span><button class="qty-btn" data-inc="${item.id}">+</button></div></div>`;
+        return `<div class="cart-item"><img src="${item.img}" onerror="this.src='diaa.jpg'"><div class="cart-item-info"><strong>${item.name}</strong><span>${formatPrice(item.price)} × ${item.qty}</span></div><div class="qty-controls"><button class="qty-btn" data-dec="${item.id}">-</button><span style="font-weight:800; min-width:22px; text-align:center;">${item.qty}</span><button class="qty-btn" data-inc="${item.id}">+</button></div></div>`;
       }).join("");
       const sypTotal = (totalUsd * usdToSypRate).toLocaleString("en-US", { maximumFractionDigits: 1 });
       document.getElementById("cartTotalDisplay").textContent = currentCurrency === "SYP" ? `${sypTotal} ${t().sypSuffix} ($${totalUsd.toFixed(2)})` : `$${totalUsd.toFixed(2)} (${sypTotal} ${t().sypSuffix})`;
-      container.querySelectorAll("[data-inc]").forEach(btn => btn.addEventListener("click", () => { const it = cart.find(i => i.id === btn.dataset.inc); if (it) { it.qty += 1; saveCart(); } }));
-      container.querySelectorAll("[data-dec]").forEach(btn => btn.addEventListener("click", () => { const idx = cart.findIndex(i => i.id === btn.dataset.dec); if (idx > -1) { if (cart[idx].qty > 1) cart[idx].qty -= 1; else cart.splice(idx, 1); saveCart(); } }));
+      container.querySelectorAll("[data-inc]").forEach(btn => btn.addEventListener("click", () => changeProductQty(btn.dataset.inc, 1)));
+      container.querySelectorAll("[data-dec]").forEach(btn => btn.addEventListener("click", () => changeProductQty(btn.dataset.dec, -1)));
     }
 
     document.getElementById("openCartBtn").addEventListener("click", () => { renderCart(); document.getElementById("cartModal").classList.add("open"); });
-    document.getElementById("clearCartBtn").addEventListener("click", () => { cart = []; saveCart(); });
+    document.getElementById("clearCartBtn").addEventListener("click", () => { cart = []; saveCart(); renderProducts(); });
 
     document.getElementById("sendWhatsappOrderBtn").addEventListener("click", () => {
       const name = document.getElementById("custName").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
       const pay = document.getElementById("payMethod").value;
-      if (!name || !addr) { notify("!", "error"); return; }
+      if (!name || !addr) { notify(t().fillFieldsToast, "error"); return; }
       let totalUsd = 0;
       const lines = cart.map((item, idx) => { const sub = item.price * item.qty; totalUsd += sub; return `${idx + 1}. ${item.name} (${item.qty}) — $${sub.toFixed(2)}`; }).join("\n");
       const totalSyp = (totalUsd * usdToSypRate).toLocaleString("en-US", { maximumFractionDigits: 1 });
@@ -1182,7 +1292,7 @@
     });
 
     document.getElementById("downloadQrBtn").addEventListener("click", () => setTimeout(() => { document.getElementById("downloadNote").classList.add("show"); notify("✓", "success"); }, 350));
-    document.getElementById("copyCodeBtn").addEventListener("click", () => { navigator.clipboard?.writeText(document.getElementById("shamCashCode").textContent.trim()); notify("✓", "success"); });
+    document.getElementById("copyCodeBtn").addEventListener("click", () => { navigator.clipboard?.writeText(document.getElementById("shamCashCode").textContent.trim()); notify(t().copiedToast, "success"); });
 
     const BANNED_WORDS = ["كلب","حمار","غبي","تافه","زبالة","وسخ","قذر","حقير","سافل","منحط","ابن","شرموط","عرص","كسم","كس","زب","طيز","نيك","منيوك","خرا","لعن","ينعن","يلعن","ياخي","أيري","ايري","مطي","حيوان","نجس","عاهر","قحبة","fuck","shit","bitch","asshole","bastard","dick"];
     let banTimerInterval = null;
@@ -1191,17 +1301,16 @@
       const left = Math.ceil((getBanUntil() - Date.now()) / 1000);
       const banner = document.getElementById("banBanner"), input = document.getElementById("chatInput"), btn = document.getElementById("chatSendBtn");
       if (left > 0) {
-        banner.textContent = `⛔ ${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`;
+        const mm = String(Math.floor(left / 60)).padStart(2, "0");
+        const ss = String(left % 60).padStart(2, "0");
+        banner.textContent = t().banMsg(mm, ss);
         banner.classList.add("show"); input.disabled = true; btn.disabled = true;
         if (!banTimerInterval) banTimerInterval = setInterval(updateBanUI, 1000);
       } else { banner.classList.remove("show"); input.disabled = false; btn.disabled = false; if (banTimerInterval) { clearInterval(banTimerInterval); banTimerInterval = null; } }
     }
     function appendMsg(text, type = "bot") { const box = document.getElementById("chatMessages"), d = document.createElement("div"); d.className = `msg msg-${type}`; d.textContent = text; box.appendChild(d); box.scrollTop = box.scrollHeight; }
     function initChat() {
-      const qp = document.getElementById("quickPrompts");
-      const items = [{ lbl: "💵 Rate", q: "rate" }, { lbl: "💳 ShamCash", q: "shamcash" }, { lbl: "📂 Categories", q: "categories" }, { lbl: "📲 Order", q: "order" }];
-      qp.innerHTML = items.map(i => `<button class="quick-chip" data-q="${i.q}">${i.lbl}</button>`).join("");
-      qp.querySelectorAll(".quick-chip").forEach(btn => btn.addEventListener("click", () => handleChatSend(btn.dataset.q)));
+      renderQuickPrompts();
       appendMsg(`${t().brandName} 👋`, "bot");
       updateBanUI();
     }
