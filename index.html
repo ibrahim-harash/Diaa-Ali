@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>متجر ضياء — فخامة، جودة، وثقة</title>
+  <title>Ali Bek — ingco store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -162,7 +162,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       padding: 24px;
       text-align: center;
       transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -174,7 +174,18 @@
       0%, 100% { transform: scale(1.14); }
       50% { transform: scale(1.20); }
     }
-    .splash-title { font-size: 2.05rem; font-weight: 900; color: var(--accent); }
+    .splash-title { font-size: 2.05rem; font-weight: 900; color: var(--accent); line-height: 1.15; }
+    .splash-brand-sub {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffb347;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(255, 122, 0, 0.14);
+      border: 1px solid var(--border);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
     .splash-sub { color: #d8d8d8; font-size: 0.94rem; max-width: 360px; }
     .loader-bar {
       width: 210px;
@@ -213,11 +224,13 @@
       gap: 6px;
       flex-wrap: nowrap;
     }
-    .brand { display: flex; align-items: center; gap: 7px; cursor: pointer; min-width: 0; flex: 1; }
+    .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; flex: 1; }
     .brand-logo-wrap { width: 46px; height: 46px; flex-shrink: 0; margin-top: 2px; }
     .brand-logo-wrap img { transform: scale(1.15); }
-    .brand-name { font-size: 1.02rem; font-weight: 900; color: var(--accent); line-height: 1.1; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-tag { font-size: 0.68rem; color: var(--muted); display: block; white-space: nowrap; }
+    .brand-texts { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name { font-size: 1.05rem; font-weight: 900; color: var(--accent); line-height: 1.1; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-subtitle { font-size: 0.7rem; font-weight: 700; color: var(--text); opacity: 0.9; line-height: 1.15; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-tag { font-size: 0.65rem; color: var(--muted); display: block; white-space: nowrap; margin-top: 1px; }
     .nav-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     /* Flag SVG */
@@ -232,10 +245,7 @@
     }
 
     /* Luxury Custom Language Dropdown */
-    .lang-dropdown {
-      position: relative;
-      z-index: 250;
-    }
+    .lang-dropdown { position: relative; z-index: 250; }
     .lang-trigger {
       font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
       background: var(--surface-2);
@@ -257,14 +267,8 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 2px var(--accent-glow);
     }
-    .lang-chevron {
-      font-size: 0.65rem;
-      color: var(--accent);
-      transition: transform 0.2s ease;
-    }
-    .lang-dropdown.open .lang-chevron {
-      transform: rotate(180deg);
-    }
+    .lang-chevron { font-size: 0.65rem; color: var(--accent); transition: transform 0.2s ease; }
+    .lang-dropdown.open .lang-chevron { transform: rotate(180deg); }
     .lang-menu {
       position: absolute;
       top: calc(100% + 8px);
@@ -280,13 +284,8 @@
       gap: 3px;
       animation: langPop 0.18s ease;
     }
-    [data-theme="light"] .lang-menu {
-      background: var(--surface);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
-    }
-    .lang-dropdown.open .lang-menu {
-      display: flex;
-    }
+    [data-theme="light"] .lang-menu { background: var(--surface); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16); }
+    .lang-dropdown.open .lang-menu { display: flex; }
     @keyframes langPop {
       from { opacity: 0; transform: translateY(-6px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -308,34 +307,12 @@
       gap: 10px;
       transition: background 0.16s ease, border-color 0.16s ease;
     }
-    .lang-option .lang-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .lang-option .flag {
-      font-size: 1.15rem;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-    }
-    .lang-option .check {
-      color: var(--accent);
-      font-size: 0.9rem;
-      opacity: 0;
-    }
-    .lang-option:hover {
-      background: rgba(255, 122, 0, 0.14);
-      border-color: var(--border);
-    }
-    .lang-option.active {
-      background: linear-gradient(90deg, rgba(255, 122, 0, 0.24), rgba(255, 122, 0, 0.08));
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .lang-option.active .check {
-      opacity: 1;
-    }
+    .lang-option .lang-left { display: inline-flex; align-items: center; gap: 8px; }
+    .lang-option .flag { font-size: 1.15rem; line-height: 1; display: inline-flex; align-items: center; }
+    .lang-option .check { color: var(--accent); font-size: 0.9rem; opacity: 0; }
+    .lang-option:hover { background: rgba(255, 122, 0, 0.14); border-color: var(--border); }
+    .lang-option.active { background: linear-gradient(90deg, rgba(255, 122, 0, 0.24), rgba(255, 122, 0, 0.08)); border-color: var(--accent); color: var(--accent); }
+    .lang-option.active .check { opacity: 1; }
 
     .main-menu { background: var(--surface-2); border-top: 1px solid var(--border-soft); }
     .main-menu-inner {
@@ -412,7 +389,7 @@
       box-shadow: var(--shadow);
     }
     [data-theme="light"] .hero-card { background: linear-gradient(155deg, #fff3e6 0%, #ffffff 75%); }
-    .hero-logo-wrap { width: 142px; height: 142px; margin: 14px auto 16px; }
+    .hero-logo-wrap { width: 142px; height: 142px; margin: 14px auto 14px; }
     .hero-logo-wrap img {
       transform-origin: center center;
       animation: heroLogoSwingWiggle 4.2s ease-in-out infinite;
@@ -429,7 +406,18 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-logo-wrap img { animation: none; transform: scale(1.14); }
     }
-    .hero-card h1 { font-size: 1.55rem; font-weight: 900; color: var(--accent); margin-bottom: 6px; }
+    .hero-card h1 { font-size: 1.65rem; font-weight: 900; color: var(--accent); margin-bottom: 2px; }
+    .hero-subtitle {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(255, 122, 0, 0.14);
+      border: 1px solid var(--border);
+      padding: 2px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
     .hero-card p { color: var(--muted); max-width: 600px; margin: 0 auto 16px; font-size: 0.92rem; }
 
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; }
@@ -685,9 +673,10 @@
   <!-- Splash Screen (1.5s) -->
   <div id="splash">
     <div class="splash-logo-wrap img-loader-wrap">
-      <img src="diaa.jpg" alt="شعار متجر ضياء" data-img-loader onerror="this.style.display='none'">
+      <img src="diaa.jpg" alt="Ali Bek Logo" data-img-loader onerror="this.style.display='none'">
     </div>
-    <div class="splash-title" data-i18n="brandName">متجر ضياء</div>
+    <div class="splash-title" data-i18n="brandName">Ali Bek</div>
+    <div class="splash-brand-sub" data-i18n="brandSubtitle">ingco store</div>
     <p class="splash-sub" data-i18n="splashSub">أهلاً بك في عالم الفخامة والاختيارات المميزة</p>
     <div class="loader-bar"><div class="loader-fill"></div></div>
   </div>
@@ -697,10 +686,11 @@
     <div class="nav-container">
       <div class="brand" id="brandHomeBtn">
         <div class="brand-logo-wrap img-loader-wrap">
-          <img src="diaa.jpg" alt="متجر ضياء" data-img-loader onerror="this.style.display='none'">
+          <img src="diaa.jpg" alt="Ali Bek" data-img-loader onerror="this.style.display='none'">
         </div>
-        <div>
-          <span class="brand-name" data-i18n="brandName">متجر ضياء</span>
+        <div class="brand-texts">
+          <span class="brand-name" data-i18n="brandName">Ali Bek</span>
+          <span class="brand-subtitle" data-i18n="brandSubtitle">ingco store</span>
           <span class="brand-tag" id="rateHeaderLabel">1$ = 143 ل.س جديدة</span>
         </div>
       </div>
@@ -764,9 +754,10 @@
     <section id="homeView" class="view-section active">
       <div class="hero-card">
         <div class="hero-logo-wrap img-loader-wrap">
-          <img src="diaa.jpg" alt="متجر ضياء" data-img-loader onerror="this.style.display='none'">
+          <img src="diaa.jpg" alt="Ali Bek" data-img-loader onerror="this.style.display='none'">
         </div>
-        <h1 data-i18n="brandName">متجر ضياء</h1>
+        <h1 data-i18n="brandName">Ali Bek</h1>
+        <div class="hero-subtitle" data-i18n="brandSubtitle">ingco store</div>
         <p data-i18n="heroDesc">تجربة تسوق أنيقة وسريعة، أسعار محدثة لحظياً بالدولار والليرة السورية الجديدة، سلة مشتريات سهلة وطلب مباشر عبر واتساب أو الدفع عبر شام كاش.</p>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           <button class="btn btn-primary" onclick="switchView('productsView')" data-i18n="browseProducts">🛍️ تصفح المنتجات</button>
@@ -822,7 +813,7 @@
         <div class="shamcash-code-box" id="shamCashCode">a0a9944ba0d44a4b547abb6d1a0f3b72</div>
 
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-          <a href="110946.jpg" download="diaa-shamcash-qr.jpg" class="btn btn-primary" id="downloadQrBtn" data-i18n="downloadQr">⬇️ تنزيل الباركود</a>
+          <a href="110946.jpg" download="alibek-shamcash-qr.jpg" class="btn btn-primary" id="downloadQrBtn" data-i18n="downloadQr">⬇️ تنزيل الباركود</a>
           <button class="btn btn-outline" id="copyCodeBtn" data-i18n="copyCode">📋 نسخ الرمز</button>
         </div>
 
@@ -835,7 +826,7 @@
     <!-- 4. AI / FAQ View -->
     <section id="aiView" class="view-section">
       <div class="ai-box">
-        <h2 style="color:var(--accent); font-weight:900; font-size:1.18rem;" data-i18n="aiTitle">🤖 مساعد متجر ضياء الذكي</h2>
+        <h2 style="color:var(--accent); font-weight:900; font-size:1.18rem;" data-i18n="aiTitle">🤖 مساعد Ali Bek الذكي</h2>
         <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;" data-i18n="aiSub">اسأل عن الأسعار، الأقسام، جودة البضاعة، المقاسات، التوصيل، الدفع عبر شام كاش، أو طريقة الطلب.</p>
 
         <div class="ban-banner" id="banBanner"></div>
@@ -941,7 +932,7 @@
 
     const I18N = {
       ar: {
-        dir: "rtl", brandName: "متجر ضياء", splashSub: "أهلاً بك في عالم الفخامة والاختيارات المميزة",
+        dir: "rtl", brandName: "Ali Bek", brandSubtitle: "ingco store", splashSub: "أهلاً بك في عالم الفخامة والاختيارات المميزة",
         tabHome: "🏠 الرئيسية", tabProducts: "🛍️ المنتجات", tabShamCash: "💳 شام كاش", tabAi: "🤖 المساعد",
         heroDesc: "تجربة تسوق أنيقة وسريعة، أسعار محدثة لحظياً بالدولار والليرة السورية الجديدة، سلة مشتريات سهلة وطلب مباشر عبر واتساب أو الدفع عبر شام كاش.",
         browseProducts: "🛍️ تصفح المنتجات", payShamCash: "💳 الدفع عبر شام كاش",
@@ -953,7 +944,7 @@
         shamBadge: "⚡ بوابة دفع رسمية معتمدة", shamSub: "امسح رمز QR أو نزّل الصورة للدفع المباشر",
         downloadQr: "⬇️ تنزيل الباركود", copyCode: "📋 نسخ الرمز",
         downloadNote: "✅ تم تنزيل صورة الباركود بنجاح! افتح تطبيق شام كاش، امسح الصورة المحفوظة، ثم أرسل لقطة شاشة لإشعار التحويل مع طلبك على الواتساب لتأكيد الطلب فوراً.",
-        aiTitle: "🤖 مساعد متجر ضياء الذكي", aiSub: "اسأل عن الأسعار، الأقسام، جودة البضاعة، المقاسات، التوصيل، الدفع عبر شام كاش، أو طريقة الطلب.",
+        aiTitle: "🤖 مساعد Ali Bek الذكي", aiSub: "اسأل عن الأسعار، الأقسام، جودة البضاعة، المقاسات، التوصيل، الدفع عبر شام كاش، أو طريقة الطلب.",
         chatPh: "اكتب سؤالك هنا...", send: "إرسال", cart: "السلة", cartTitle: "🛒 سلة المشتريات",
         total: "المجموع الإجمالي:", namePh: "الاسم الكامل *", addrPh: "العنوان / المحافظة ورقم التواصل *",
         payCod: "الدفع عند الاستلام", paySham: "شام كاش (تحويل مسبق)", orderWa: "📲 إرسال الطلب عبر واتساب", clearCart: "🗑️ تفريغ السلة",
@@ -962,8 +953,8 @@
         copiedToast: "تم نسخ الرمز", connErrToast: "خطأ في الاتصال", banMsg: (mm, ss) => `⛔ تم حظرك مؤقتاً: ${mm}:${ss}`,
         generalCat: "عام",
         faqs: [
-          { lbl: "✨ جودة البضاعة", q: "quality", ans: "نحرص في متجر ضياء على اختيار منتجات مختبرة بعناية بجودة عالية وتصوير حقيقي، ويمكنك مراجعة صور المنتج وتفاصيله قبل الطلب." },
-          { lbl: "📏 المقاسات والألوان", q: "sizes", ans: "تتوفر المقاسات والألوان حسب كل منتج؛ اكتب اسم المنتج أو اذكر المقاس/اللون المطلوب في رسالة الواتساب لتأكيد توفره فوراً." },
+          { lbl: "✨ جودة البضاعة", q: "quality", ans: "نحرص في Ali Bek - ingco store على اختيار منتجات مختبرة بعناية بجودة عالية وتصوير حقيقي." },
+          { lbl: "📏 المقاسات والألوان", q: "sizes", ans: "تتوفر المقاسات والألوان حسب كل منتج؛ اذكر المقاس أو الموديل المطلوب في رسالة الواتساب لتأكيد توفره فوراً." },
           { lbl: "📦 التوفر والأقسام", q: "stock", ans: "المنتجات المعروضة في قسم المنتجات متوفرة حالياً، ويمكنك البحث بالاسم أو التصفية حسب القسم." },
           { lbl: "🔢 الحد الأقصى للكمية", q: "limit", ans: "الحد الأقصى للقطعة الواحدة هو 100 قطعة، وعند تجاوز 100 يعود العداد تلقائياً إلى 0. للطلبات الجملة تواصل معنا على واتساب 0947835749." },
           { lbl: "🚚 الشحن والتوصيل", q: "shipping", ans: "يتوفر التوصيل إلى المحافظات والمناطق حسب التنسيق، ويتم تأكيد مدة وأجرة التوصيل عند إرسال الطلب على واتساب." },
@@ -973,7 +964,7 @@
         ]
       },
       en: {
-        dir: "ltr", brandName: "Diaa Store", splashSub: "Welcome to a world of luxury and curated picks",
+        dir: "ltr", brandName: "Ali Bek", brandSubtitle: "ingco store", splashSub: "Welcome to a world of luxury and curated picks",
         tabHome: "🏠 Home", tabProducts: "🛍️ Products", tabShamCash: "💳 ShamCash", tabAi: "🤖 Assistant",
         heroDesc: "Sleek, fast shopping with live USD & New SYP pricing, smart cart, and instant WhatsApp checkout or ShamCash transfer.",
         browseProducts: "🛍️ Browse Products", payShamCash: "💳 Pay via ShamCash",
@@ -985,7 +976,7 @@
         shamBadge: "⚡ Official Payment Gateway", shamSub: "Scan the QR code or download it to pay directly",
         downloadQr: "⬇️ Download QR", copyCode: "📋 Copy Code",
         downloadNote: "✅ QR downloaded! Open ShamCash, scan the saved image, and send the transfer screenshot with your WhatsApp order.",
-        aiTitle: "🤖 Diaa Store AI Assistant", aiSub: "Ask about prices, product quality, sizes, stock, shipping, ShamCash, or ordering.",
+        aiTitle: "🤖 Ali Bek AI Assistant", aiSub: "Ask about prices, product quality, sizes, stock, shipping, ShamCash, or ordering.",
         chatPh: "Type your question...", send: "Send", cart: "Cart", cartTitle: "🛒 Shopping Cart",
         total: "Total:", namePh: "Full Name *", addrPh: "Address / City & Phone *",
         payCod: "Cash on Delivery", paySham: "ShamCash (Prepaid)", orderWa: "📲 Order on WhatsApp", clearCart: "🗑️ Clear Cart",
@@ -994,8 +985,8 @@
         copiedToast: "Code copied", connErrToast: "Connection error", banMsg: (mm, ss) => `⛔ Temporarily banned: ${mm}:${ss}`,
         generalCat: "General",
         faqs: [
-          { lbl: "✨ Quality", q: "quality", ans: "All items are selected for reliable quality with real photos and descriptions inside each product card." },
-          { lbl: "📏 Sizes & Colors", q: "sizes", ans: "Sizes and colors depend on the item. Mention your preferred size/color in your WhatsApp order to confirm." },
+          { lbl: "✨ Quality", q: "quality", ans: "All items at Ali Bek - ingco store are selected for reliable quality with real photos and descriptions." },
+          { lbl: "📏 Sizes & Colors", q: "sizes", ans: "Sizes and models depend on the item. Mention your preferred option in your WhatsApp order to confirm." },
           { lbl: "📦 Availability", q: "stock", ans: "Items listed under Products are currently available; use search or category pills to filter." },
           { lbl: "🔢 Max Qty (100)", q: "limit", ans: "Max quantity per item is 100 (resets to 0 after 100). For bulk orders, message WhatsApp 0947835749." },
           { lbl: "🚚 Delivery", q: "shipping", ans: "Delivery is coordinated by region/city; exact timing and fees are confirmed on WhatsApp." },
@@ -1005,7 +996,7 @@
         ]
       },
       fr: {
-        dir: "ltr", brandName: "Diaa Store", splashSub: "Bienvenue dans un univers d'élégance et de qualité",
+        dir: "ltr", brandName: "Ali Bek", brandSubtitle: "ingco store", splashSub: "Bienvenue dans un univers d'élégance et de qualité",
         tabHome: "🏠 Accueil", tabProducts: "🛍️ Produits", tabShamCash: "💳 ShamCash", tabAi: "🤖 Assistant",
         heroDesc: "Expérience fluide avec prix en USD et nouvelle SYP, panier intelligent et commande WhatsApp ou ShamCash.",
         browseProducts: "🛍️ Voir les produits", payShamCash: "💳 Payer via ShamCash",
@@ -1017,7 +1008,7 @@
         shamBadge: "⚡ Paiement officiel", shamSub: "Scannez le QR ou téléchargez l'image",
         downloadQr: "⬇️ Télécharger QR", copyCode: "📋 Copier le code",
         downloadNote: "✅ QR téléchargé ! Ouvrez ShamCash, scannez l'image et envoyez la capture sur WhatsApp.",
-        aiTitle: "🤖 Assistant Diaa Store", aiSub: "Questions sur la qualité, tailles, stock, livraison, taux ou ShamCash.",
+        aiTitle: "🤖 Assistant Ali Bek", aiSub: "Questions sur la qualité, tailles, stock, livraison, taux ou ShamCash.",
         chatPh: "Posez votre question...", send: "Envoyer", cart: "Panier", cartTitle: "🛒 Panier",
         total: "Total :", namePh: "Nom complet *", addrPh: "Adresse / Ville & Téléphone *",
         payCod: "Paiement à la livraison", paySham: "ShamCash (Prépaiement)", orderWa: "📲 Commander sur WhatsApp", clearCart: "🗑️ Vider le panier",
@@ -1026,8 +1017,8 @@
         copiedToast: "Code copié", connErrToast: "Erreur de connexion", banMsg: (mm, ss) => `⛔ Bloqué temporairement : ${mm}:${ss}`,
         generalCat: "Général",
         faqs: [
-          { lbl: "✨ Qualité", q: "quality", ans: "Nos produits sont sélectionnés avec soin et accompagnés de photos et descriptions détaillées." },
-          { lbl: "📏 Tailles", q: "sizes", ans: "Les tailles et couleurs varient selon l'article ; précisez votre choix sur WhatsApp." },
+          { lbl: "✨ Qualité", q: "quality", ans: "Chez Ali Bek - ingco store, nos produits sont sélectionnés avec soin et photos détaillées." },
+          { lbl: "📏 Tailles", q: "sizes", ans: "Les tailles et modèles varient selon l'article ; précisez votre choix sur WhatsApp." },
           { lbl: "📦 Stock", q: "stock", ans: "Les articles affichés dans Produits sont disponibles ; utilisez la recherche ou les catégories." },
           { lbl: "🔢 Limite 100", q: "limit", ans: "Maximum 100 pièces par article (retour à 0 après 100). Pour le gros : WhatsApp 0947835749." },
           { lbl: "🚚 Livraison", q: "shipping", ans: "Livraison selon la ville/région ; délais et frais confirmés sur WhatsApp." },
@@ -1037,7 +1028,7 @@
         ]
       },
       tr: {
-        dir: "ltr", brandName: "Diaa Store", splashSub: "Lüks ve seçkin ürünlerin dünyasına hoş geldiniz",
+        dir: "ltr", brandName: "Ali Bek", brandSubtitle: "ingco store", splashSub: "Lüks ve seçkin ürünlerin dünyasına hoş geldiniz",
         tabHome: "🏠 Ana Sayfa", tabProducts: "🛍️ Ürünler", tabShamCash: "💳 ShamCash", tabAi: "🤖 Asistan",
         heroDesc: "Canlı USD ve yeni SYP fiyatları, akıllı sepet ve WhatsApp veya ShamCash ile hızlı sipariş.",
         browseProducts: "🛍️ Ürünleri Gör", payShamCash: "💳 ShamCash ile Öde",
@@ -1049,7 +1040,7 @@
         shamBadge: "⚡ Resmi Ödeme", shamSub: "QR kodu tarayın veya indirip ödeyin",
         downloadQr: "⬇️ QR İndir", copyCode: "📋 Kodu Kopyala",
         downloadNote: "✅ QR indirildi! ShamCash uygulamasında tarayın ve dekontu WhatsApp siparişinizle paylaşın.",
-        aiTitle: "🤖 Diaa Store Asistanı", aiSub: "Ürün kalitesi, bedenler, stok, kargo, kur veya ShamCash hakkında sorun.",
+        aiTitle: "🤖 Ali Bek Asistanı", aiSub: "Ürün kalitesi, bedenler, stok, kargo, kur veya ShamCash hakkında sorun.",
         chatPh: "Sorunuzu yazın...", send: "Gönder", cart: "Sepet", cartTitle: "🛒 Alışveriş Sepeti",
         total: "Toplam:", namePh: "Ad Soyad *", addrPh: "Adres / Şehir ve Telefon *",
         payCod: "Kapıda Ödeme", paySham: "ShamCash (Ön Ödeme)", orderWa: "📲 WhatsApp Sipariş", clearCart: "🗑️ Sepeti Temizle",
@@ -1058,8 +1049,8 @@
         copiedToast: "Kod kopyalandı", connErrToast: "Bağlantı hatası", banMsg: (mm, ss) => `⛔ Geçici engel: ${mm}:${ss}`,
         generalCat: "Genel",
         faqs: [
-          { lbl: "✨ Kalite", q: "quality", ans: "Ürünlerimiz seçilmiş kalitededir; detay ve görselleri ürün kartında inceleyebilirsiniz." },
-          { lbl: "📏 Beden/Renk", q: "sizes", ans: "Beden ve renk ürüne göre değişir; WhatsApp siparişinde tercihini yazabilirsin." },
+          { lbl: "✨ Kalite", q: "quality", ans: "Ali Bek - ingco store ürünlerimiz seçilmiş kalitededir ve detayları kartlarda yer alır." },
+          { lbl: "📏 Beden/Model", q: "sizes", ans: "Beden ve model ürüne göre değişir; WhatsApp siparişinde tercihini yazabilirsin." },
           { lbl: "📦 Stok", q: "stock", ans: "Ürünler bölümündeki ürünler stoktadır; arama veya kategorileri kullanın." },
           { lbl: "🔢 Limit 100", q: "limit", ans: "Ürün başına en fazla 100 adet (100'den sonra 0'a döner). Toptan için WhatsApp 0947835749." },
           { lbl: "🚚 Kargo", q: "shipping", ans: "Teslimat bölgeye göre planlanır; süre ve ücret WhatsApp'ta netleştirilir." },
@@ -1465,7 +1456,7 @@
       let totalUsd = 0;
       const lines = cart.map((item, idx) => { const sub = item.price * item.qty; totalUsd += sub; return `${idx + 1}. ${item.name} (${item.qty}) — $${sub.toFixed(2)}`; }).join("\n");
       const totalSyp = (totalUsd * usdToSypRate).toLocaleString("en-US", { maximumFractionDigits: 1 });
-      const msg = `🛍️ *${t().brandName}*\n👤 ${name}\n📍 ${addr}\n💳 ${pay}\n━━━━━━━━━━━━━━\n${lines}\n━━━━━━━━━━━━━━\n💰 $${totalUsd.toFixed(2)} | ${totalSyp} ${t().sypSuffix}`;
+      const msg = `🛍️ *${t().brandName} (${t().brandSubtitle})*\n👤 ${name}\n📍 ${addr}\n💳 ${pay}\n━━━━━━━━━━━━━━\n${lines}\n━━━━━━━━━━━━━━\n💰 $${totalUsd.toFixed(2)} | ${totalSyp} ${t().sypSuffix}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     });
 
@@ -1489,7 +1480,7 @@
     function appendMsg(text, type = "bot") { const box = document.getElementById("chatMessages"), d = document.createElement("div"); d.className = `msg msg-${type}`; d.textContent = text; box.appendChild(d); box.scrollTop = box.scrollHeight; }
     function initChat() {
       renderQuickPrompts();
-      appendMsg(`${t().brandName} 👋`, "bot");
+      appendMsg(`${t().brandName} — ${t().brandSubtitle} 👋`, "bot");
       updateBanUI();
     }
     function generateReply(q) {
